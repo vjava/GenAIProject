@@ -1,0 +1,29 @@
+[tool.poetry]
+name = "enterprise-genai-platform"
+version = "0.1.0"
+description = "Production-Grade Multi-Agent Generative AI Platform"
+authors = ["AI Architecture Team <admin@enterprise.com>"]
+readme = "README.md"
+packages = [{include = "genai_platform", from = "src"}]
+
+[tool.poetry.dependencies]
+python = "^3.12"
+fastapi = {extras = ["all"], version = "^0.111.0"}
+uvicorn = "^0.30.1"
+pydantic = "^2.7.4"
+pydantic-settings = "^2.3.4"
+sqlalchemy = {extras = ["asyncio"], version = "^2.0.31"}
+asyncpg = "^0.29.0"
+alembic = "^1.13.1"
+pgvector = "^0.3.1"
+langgraph = "^0.1.1"
+langchain-core = "^0.2.9"
+httpx = "^0.27.0"
+mcp = "*"
+structlog = "^24.2.0"
+PyMuPDF = "^1.24.5"
+fpdf2 = "^2.7.9"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

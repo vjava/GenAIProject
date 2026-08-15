@@ -1,0 +1,20 @@
+version: '3.8'
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: genai_postgres
+    environment:
+      POSTGRES_USER: genai_user
+      POSTGRES_PASSWORD: super_secret_password
+      POSTGRES_DB: genai_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U genai_user -d genai_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+volumes:
+  pgdata:
